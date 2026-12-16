@@ -123,6 +123,29 @@
 }
 
 /* ---------------------------------------------------------------------
+   Telas de autenticação (x-auth.input): estado inválido do campo de login.
+--------------------------------------------------------------------- */
+.login-input.is-invalid-custom {
+    border-color: var(--sys-red);
+}
+
+.login-input.is-invalid-custom:focus {
+    box-shadow: 0 0 0 4px var(--sys-red-bg);
+}
+
+.login-input-group.is-invalid i.input-icon {
+    color: var(--sys-red);
+}
+
+.login-form-group .form-feedback-custom {
+    margin-top: 0.4rem;
+}
+
+.login-card .alert-custom {
+    text-align: left;
+}
+
+/* ---------------------------------------------------------------------
    Layout público (layouts.public)
 --------------------------------------------------------------------- */
 .public-wrapper {

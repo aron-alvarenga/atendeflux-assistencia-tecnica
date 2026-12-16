@@ -3,7 +3,11 @@
 use App\Http\Controllers\DesignSystemController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'home')->name('home');
+require __DIR__.'/auth.php';
+
+Route::middleware('auth')->group(function () {
+    Route::view('/', 'home')->name('home');
+});
 
 // Vitrine dos componentes: só responde em ambiente local (404 nos demais).
 Route::controller(DesignSystemController::class)->prefix('design-system')->group(function () {
