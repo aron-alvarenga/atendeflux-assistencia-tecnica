@@ -1,0 +1,194 @@
+/*
+ * AtendeFlux: estilos dos componentes Blade que não existem no template Spark Admin.
+ * Use sempre os tokens de resources/css/spark/main.css (seção 2), nada de hex novo.
+ */
+
+/* ---------------------------------------------------------------------
+   Barra superior: o template conta com a busca na coluna do meio.
+   Sem ela, as ações ficam presas à direita (grid no desktop, flex no celular).
+--------------------------------------------------------------------- */
+.navbar-custom .navbar-actions {
+    grid-column: 3;
+    margin-left: auto;
+}
+
+/* ---------------------------------------------------------------------
+   Botão desabilitado (x-button disabled): o template não tem esse estado.
+--------------------------------------------------------------------- */
+.btn-custom:disabled,
+.btn-custom.disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------
+   Paginação (x-pagination): o template só estiliza a paginação dentro
+   de .table-footer-control; aqui ela vale em qualquer lugar.
+--------------------------------------------------------------------- */
+.pagination-custom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.pagination-custom .pagination {
+    gap: 0.25rem;
+}
+
+.pagination-custom .page-link {
+    border: 0;
+    border-radius: var(--radius-md);
+    color: var(--brand-forest-dark);
+    background-color: transparent;
+    transition: all 0.25s ease-in-out;
+}
+
+.pagination-custom .page-link:hover {
+    background-color: #F8FAF9;
+    color: var(--brand-forest-medium);
+}
+
+.pagination-custom .page-item.active .page-link {
+    background-color: var(--brand-forest-medium);
+    color: #FFFFFF;
+}
+
+.pagination-custom .page-item.disabled .page-link {
+    opacity: 0.5;
+    color: var(--text-muted-green);
+    pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------
+   Badges (x-badge): o template tem success, pending e failed.
+--------------------------------------------------------------------- */
+.badge-table.info {
+    background-color: var(--brand-lime-translucent);
+    color: var(--brand-forest-medium);
+}
+
+.badge-table.info::before {
+    background-color: var(--brand-forest-medium);
+}
+
+.badge-table.neutral {
+    background-color: var(--bs-body-bg);
+    color: var(--text-muted-green);
+}
+
+.badge-table.neutral::before {
+    background-color: var(--text-muted-green);
+}
+
+/* ---------------------------------------------------------------------
+   Modal (x-modal): Bootstrap modal com a cara do Spark Admin.
+--------------------------------------------------------------------- */
+.modal-custom .modal-content {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-custom .modal-header,
+.modal-custom .modal-footer {
+    border-color: var(--border-light);
+    padding: 1.25rem 1.5rem;
+}
+
+.modal-custom .modal-body {
+    padding: 1.5rem;
+}
+
+.modal-custom .modal-title {
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* ---------------------------------------------------------------------
+   Formulários: marcação de campo obrigatório e texto de ajuda.
+--------------------------------------------------------------------- */
+.form-required {
+    color: var(--sys-red);
+    margin-left: 0.15rem;
+}
+
+.form-hint-custom {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--text-muted-green);
+}
+
+/* ---------------------------------------------------------------------
+   Layout público (layouts.public)
+--------------------------------------------------------------------- */
+.public-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.public-header {
+    background-color: var(--brand-forest-dark);
+    padding: 1rem 1.5rem;
+}
+
+.public-header .sidebar-brand {
+    margin-bottom: 0;
+    padding-left: 0;
+}
+
+.public-main {
+    flex: 1;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.public-footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    font-size: 0.8rem;
+    color: var(--text-muted-green);
+}
+
+/* Crédito em texto corrido: quebra como frase no celular, não em colunas. */
+.public-footer .footer-copy {
+    display: inline;
+}
+
+.public-footer .footer-copy a {
+    margin: 0 0.25rem;
+}
+
+/* ---------------------------------------------------------------------
+   Tabela no celular: células mais compactas (a rolagem horizontal continua).
+--------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .table-custom th,
+    .table-custom td {
+        padding: 0.75rem 0.85rem;
+    }
+}
+
+/* ---------------------------------------------------------------------
+   Página /design-system (apenas ambiente local)
+--------------------------------------------------------------------- */
+.ds-swatch {
+    height: 64px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+}
+
+.ds-swatch-forest-dark { background-color: var(--brand-forest-dark); }
+.ds-swatch-forest-medium { background-color: var(--brand-forest-medium); }
+.ds-swatch-forest-light { background-color: var(--brand-forest-light); }
+.ds-swatch-lime { background-color: var(--brand-lime); }
+.ds-swatch-green { background-color: var(--sys-green); }
+.ds-swatch-red { background-color: var(--sys-red); }
+.ds-swatch-orange { background-color: var(--sys-orange); }
+.ds-swatch-canvas { background-color: var(--bs-body-bg); }

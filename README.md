@@ -16,6 +16,8 @@ cp .env.example .env
 php artisan key:generate
 docker compose up -d --wait
 php artisan migrate
+npm install
+npm run build        # ou `npm run dev` para recarregar ao editar
 php artisan serve
 ```
 
@@ -46,6 +48,17 @@ docker compose exec pgsql psql -U atendeflux -d atendeflux   # console SQL
 Se já houver um PostgreSQL rodando na máquina na porta 5432, troque `DB_PORT` no `.env` (ex.: `5433`) e rode `docker compose up -d` de novo.
 
 O banco de testes só é criado quando o volume é inicializado. Se você mudar `DB_TEST_DATABASE` depois, recrie o volume com `docker compose down -v`. Os testes usam o banco `atendeflux_test` (definido no `phpunit.xml`), então o container precisa estar no ar para rodar `composer test`.
+
+## Interface (layouts e componentes)
+
+A interface usa o template **Spark Admin** (Bootstrap 5) integrado ao Blade e compilado pelo Vite. As telas devem usar só os layouts e componentes:
+
+- Layouts: `<x-layouts.app>` (telas internas), `<x-layouts.auth>` (login) e `<x-layouts.public>` (páginas abertas ao cliente).
+- Componentes: `<x-button>`, `<x-input>`, `<x-select>`, `<x-card>`, `<x-table>`, `<x-badge>`, `<x-modal>`, `<x-alert>` e `<x-pagination>`.
+- Menu lateral: `config/navigation.php`. Um item só aparece quando a rota dele existe.
+- Vitrine com todos os componentes: `http://localhost:8000/design-system` (só com `APP_ENV=local`).
+
+A licença do template exige manter o crédito "Made with ♥ by Spark Admin" no rodapé. Detalhes e inventário dos assets em [`docs/template-spark-admin.md`](docs/template-spark-admin.md).
 
 ## Qualidade
 
