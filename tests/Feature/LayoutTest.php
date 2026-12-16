@@ -2,15 +2,28 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class LayoutTest extends TestCase
 {
+    use RefreshDatabase;
+
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->withoutVite();
+        $this->actingAs(User::factory()->create(['name' => 'Maria Souza']));
+    }
+
+    public function test_app_layout_shows_the_logged_in_user_and_logout_button(): void
+    {
+        $this->get('/')
+            ->assertSee('Maria Souza')
+            ->assertSee('Olá, Maria!')
+            ->assertSee('action="'.route('logout').'"', false);
     }
 
     public function test_home_uses_the_app_layout(): void
