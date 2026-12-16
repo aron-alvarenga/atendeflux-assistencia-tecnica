@@ -13,11 +13,12 @@ return [
     |
     */
 
-    'password' => 'A senha e a confirmação devem combinar e possuir pelo menos seis caracteres.',
-    'reset' => 'Sua senha foi redefinida!',
-    'sent' => 'Enviamos seu link de redefinição de senha por e-mail!',
+    // "sent" e "user" são genéricos de propósito, para não revelar quais e-mails têm conta.
+    'password' => 'A senha e a confirmação devem combinar e possuir pelo menos oito caracteres.',
+    'reset' => 'Sua senha foi redefinida! Entre com a nova senha.',
+    'sent' => 'Se este e-mail estiver cadastrado, você receberá um link para redefinir a senha em instantes.',
     'throttled' => 'Aguarde antes de tentar novamente.',
-    'token' => 'Este token de redefinição de senha é inválido.',
-    'user' => 'Não encontramos um usuário com esse endereço de e-mail.',
+    'token' => 'Este link de redefinição de senha é inválido ou expirou. Peça um novo.',
+    'user' => 'Este link de redefinição de senha é inválido ou expirou. Peça um novo.',
 
 ];

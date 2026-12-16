@@ -49,6 +49,22 @@ Se já houver um PostgreSQL rodando na máquina na porta 5432, troque `DB_PORT` 
 
 O banco de testes só é criado quando o volume é inicializado. Se você mudar `DB_TEST_DATABASE` depois, recrie o volume com `docker compose down -v`. Os testes usam o banco `atendeflux_test` (definido no `phpunit.xml`), então o container precisa estar no ar para rodar `composer test`.
 
+## Autenticação
+
+A autenticação usa o [Laravel Fortify](https://laravel.com/docs/fortify) só como backend, com telas próprias em `resources/views/auth` (layout `auth` do template). As rotas ficam em `routes/auth.php`:
+
+| Tela | URL | Limite de tentativas |
+| --- | --- | --- |
+| Login | `/entrar` | 5 por minuto por e-mail + IP |
+| Cadastro | `/cadastro` | 10 por hora por IP |
+| Esqueci a senha | `/esqueci-a-senha` | 3 por minuto por IP |
+| Redefinir senha | `/redefinir-senha/{token}` | 3 por minuto por IP |
+| Sair | `POST /sair` | — |
+
+Os limites ficam em `App\Providers\FortifyServiceProvider`. A senha precisa ter 8+ caracteres, com letras e números (em produção, senhas vazadas também são recusadas). A tela "esqueci a senha" responde sempre a mesma coisa, exista ou não a conta, para não revelar quais e-mails estão cadastrados.
+
+Em ambiente local o `MAIL_MAILER=log` grava os e-mails (como o link de redefinição) em `storage/logs/laravel.log`.
+
 ## Interface (layouts e componentes)
 
 A interface usa o template **Spark Admin** (Bootstrap 5) integrado ao Blade e compilado pelo Vite. As telas devem usar só os layouts e componentes:
