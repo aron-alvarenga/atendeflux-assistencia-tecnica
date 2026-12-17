@@ -2,6 +2,7 @@
 
 namespace App\Actions\Fortify;
 
+use App\Enums\Papel;
 use App\Models\Loja;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -49,6 +50,7 @@ class CreateNewUser implements CreatesNewUsers
                 'password' => Hash::make($input['password']),
             ]);
             $user->loja()->associate($loja);
+            $user->papel = Papel::Admin; // quem cria a loja é o administrador dela
             $user->save();
 
             return $user;

@@ -80,7 +80,22 @@ Cada assistência é uma **loja** (tabela `lojas`). O cadastro público cria a l
 
 - **Validação:** use `LojaRule::exists('clientes')` e `LojaRule::unique('clientes', 'cpf')` no lugar de `exists:`/`unique:`. As regras padrão consultam o banco direto e enxergariam outras lojas.
 - **Ver todas as lojas** (tarefas administrativas): `Model::withoutGlobalScope(LojaScope::class)`, sempre de forma explícita.
-- `User` não tem o escopo automático, porque o login precisa achar o usuário antes de existir uma loja atual. Listagens de usuários devem filtrar por `loja_id`. O e-mail é único no sistema todo.
+- `User` não tem o escopo automático, porque o login precisa achar o usuário antes de existir uma loja atual. Listagens de usuários devem filtrar por `loja_id` (`User::daLoja($loja)`). O e-mail é único no sistema todo.
+
+## Usuários e permissões
+
+Cada usuário tem um **papel** (`App\Enums\Papel`):
+
+| Papel | Pode |
+| --- | --- |
+| Administrador | tudo, inclusive Usuários (`/usuarios`), Configurações (`/configuracoes`) e Plano (`/plano`) |
+| Técnico | o dia a dia da loja; recebe 403 nas páginas de administração e não as vê no menu |
+
+- Quem se cadastra pelo `/cadastro` vira administrador da loja nova.
+- **Convites:** o administrador convida por e-mail em `/usuarios`. O link (`/convite/{token}`) vale 7 dias e só uma vez; o banco guarda apenas o hash do token. Quem aceita define nome e senha e já entra na loja com o papel do convite. Reenviar gera um link novo e invalida o anterior.
+- O administrador troca o papel e remove outros usuários, mas não a si mesmo, então a loja nunca fica sem administrador.
+- As regras ficam nas policies (`LojaPolicy`, `UserPolicy`, `ConvitePolicy`). No menu (`config/navigation.php`), a chave `'can' => [habilidade, argumento]` esconde o item de quem não tem permissão; `'loja'` como argumento significa a loja do usuário logado.
+- `papel` e `loja_id` ficam fora do `$fillable`: um formulário não consegue mudar o próprio papel nem a loja.
 
 ## Interface (layouts e componentes)
 

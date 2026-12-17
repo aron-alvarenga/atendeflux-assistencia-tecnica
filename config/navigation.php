@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\User;
+
 /*
 |--------------------------------------------------------------------------
 | Menu lateral
@@ -9,6 +11,8 @@
 | então dá para cadastrar o menu antes de o módulo ficar pronto.
 | "active" é o padrão de nome de rota que marca o item como atual
 | (padrão: "<route>*"). "local" => true mostra a seção só em ambiente local.
+| "can" => [habilidade, argumento] esconde o item de quem não tem a permissão
+| (mesma policy da rota). O argumento "loja" significa a loja do usuário logado.
 |
 */
 
@@ -31,7 +35,9 @@ return [
     [
         'title' => 'Administração',
         'items' => [
-            ['label' => 'Usuários', 'icon' => 'bi-person-gear', 'route' => 'users.index', 'active' => 'users.*'],
+            ['label' => 'Usuários', 'icon' => 'bi-person-gear', 'route' => 'users.index', 'active' => 'users.*', 'can' => ['viewAny', User::class]],
+            ['label' => 'Configurações', 'icon' => 'bi-gear', 'route' => 'loja.edit', 'active' => 'loja.edit', 'can' => ['update', 'loja']],
+            ['label' => 'Plano', 'icon' => 'bi-credit-card', 'route' => 'loja.plano', 'active' => 'loja.plano', 'can' => ['viewPlano', 'loja']],
         ],
     ],
     [

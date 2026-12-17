@@ -30,6 +30,16 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public const REGISTRATIONS_PER_HOUR = 10;
 
+    /**
+     * Convites enviados/reenviados por hora, por administrador.
+     */
+    public const INVITES_PER_HOUR = 30;
+
+    /**
+     * Tentativas de aceitar convite por minuto, por IP.
+     */
+    public const INVITE_ACCEPTS_PER_MINUTE = 6;
+
     public function register(): void
     {
         // As rotas ficam em routes/auth.php, com URLs em português e limite em cada POST.
@@ -64,6 +74,16 @@ class FortifyServiceProvider extends ServiceProvider
 
         RateLimiter::for('register', function (Request $request) {
             return Limit::perHour(self::REGISTRATIONS_PER_HOUR)->by($request->ip());
+        });
+
+        // Envio de convites (dispara e-mail): por usuário.
+        RateLimiter::for('convites', function (Request $request) {
+            return Limit::perHour(self::INVITES_PER_HOUR)->by((string) $request->user()?->id);
+        });
+
+        // Aceite de convite (tentativas de token): por IP.
+        RateLimiter::for('convite-aceite', function (Request $request) {
+            return Limit::perMinute(self::INVITE_ACCEPTS_PER_MINUTE)->by($request->ip());
         });
     }
 }

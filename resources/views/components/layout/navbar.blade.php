@@ -33,8 +33,12 @@
                     <li>
                         <span class="dropdown-item-text small text-muted-green">
                             <i class="bi bi-shop" aria-hidden="true"></i> {{ $user->loja?->nome }}
+                            · {{ $user->papel?->label() }}
                         </span>
                     </li>
+                    @can('update', $user->loja)
+                        <li><a class="dropdown-item" href="{{ route('loja.edit') }}"><i class="bi bi-gear" aria-hidden="true"></i> Configurações</a></li>
+                    @endcan
                     @if (Route::has('logout'))
                         <li><hr class="dropdown-divider"></li>
                         <li>
