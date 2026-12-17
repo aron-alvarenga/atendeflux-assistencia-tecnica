@@ -2,7 +2,9 @@
 
 namespace App\Actions\Fortify;
 
+use App\Models\Loja;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -14,7 +16,7 @@ class CreateNewUser implements CreatesNewUsers
     use PasswordValidationRules;
 
     /**
-     * Validate and create a newly registered user.
+     * Cadastro público: cria a loja e o primeiro usuário dela.
      *
      * @param  array<string, string>  $input
      *
@@ -23,21 +25,33 @@ class CreateNewUser implements CreatesNewUsers
     public function create(array $input): User
     {
         Validator::make($input, [
+            'loja' => ['required', 'string', 'max:255'],
             'name' => ['required', 'string', 'max:255'],
             'email' => [
                 'required',
                 'string',
                 'email',
                 'max:255',
+                // E-mail é global: o login acontece antes de se saber a loja.
                 Rule::unique(User::class),
             ],
             'password' => $this->passwordRules(),
+        ], attributes: [
+            'loja' => 'nome da loja',
         ])->validate();
 
-        return User::create([
-            'name' => $input['name'],
-            'email' => $input['email'],
-            'password' => Hash::make($input['password']),
-        ]);
+        return DB::transaction(function () use ($input) {
+            $loja = Loja::create(['nome' => $input['loja']]);
+
+            $user = new User([
+                'name' => $input['name'],
+                'email' => $input['email'],
+                'password' => Hash::make($input['password']),
+            ]);
+            $user->loja()->associate($loja);
+            $user->save();
+
+            return $user;
+        });
     }
 }

@@ -65,6 +65,23 @@ Os limites ficam em `App\Providers\FortifyServiceProvider`. A senha precisa ter 
 
 Em ambiente local o `MAIL_MAILER=log` grava os e-mails (como o link de redefinição) em `storage/logs/laravel.log`.
 
+## Multiempresa (lojas)
+
+Cada assistência é uma **loja** (tabela `lojas`). O cadastro público cria a loja e o primeiro usuário dela, e todo usuário tem `loja_id`. O isolamento fica em `app/Tenancy`:
+
+- **Tabela de negócio nova** (clientes, OS, peças…): coluna `$table->foreignId('loja_id')->constrained('lojas')` e o trait `App\Tenancy\BelongsToLoja` no model. Não coloque `loja_id` no `$fillable`.
+- **Leitura:** um escopo global filtra pela loja do usuário logado. Um registro de outra loja vira 404 no route model binding.
+- **Escrita:** ao criar, `loja_id` é preenchido sozinho. Gravar em outra loja ou mudar um registro de loja lança `CrossLojaWriteException`.
+- **Sem loja atual** (visitante, comandos, jobs, seeders): as consultas não retornam nada e criar lança `MissingLojaException`. Nesses casos, escolha a loja de forma explícita:
+
+  ```php
+  app(\App\Tenancy\Tenancy::class)->run($loja, fn () => Cliente::create([...]));
+  ```
+
+- **Validação:** use `LojaRule::exists('clientes')` e `LojaRule::unique('clientes', 'cpf')` no lugar de `exists:`/`unique:`. As regras padrão consultam o banco direto e enxergariam outras lojas.
+- **Ver todas as lojas** (tarefas administrativas): `Model::withoutGlobalScope(LojaScope::class)`, sempre de forma explícita.
+- `User` não tem o escopo automático, porque o login precisa achar o usuário antes de existir uma loja atual. Listagens de usuários devem filtrar por `loja_id`. O e-mail é único no sistema todo.
+
 ## Interface (layouts e componentes)
 
 A interface usa o template **Spark Admin** (Bootstrap 5) integrado ao Blade e compilado pelo Vite. As telas devem usar só os layouts e componentes:
