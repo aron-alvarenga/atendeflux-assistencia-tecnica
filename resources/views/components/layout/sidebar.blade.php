@@ -1,16 +1,27 @@
 @php
+    $user = auth()->user();
+
+    $allowed = function (array $item) use ($user): bool {
+        if (! isset($item['can'])) {
+            return true;
+        }
+
+        [$ability, $argument] = $item['can'];
+
+        return (bool) $user?->can($ability, $argument === 'loja' ? $user->loja : $argument);
+    };
+
     $sections = collect(config('navigation', []))
         ->reject(fn (array $section) => ($section['local'] ?? false) && ! app()->isLocal())
-        ->map(function (array $section) {
+        ->map(function (array $section) use ($allowed) {
             $section['items'] = collect($section['items'] ?? [])
                 ->filter(fn (array $item) => \Illuminate\Support\Facades\Route::has($item['route']))
+                ->filter($allowed)
                 ->all();
 
             return $section;
         })
         ->filter(fn (array $section) => $section['items'] !== []);
-
-    $user = auth()->user();
 @endphp
 
 <aside class="sidebar-wrapper" id="sidebar" aria-label="Menu principal">
