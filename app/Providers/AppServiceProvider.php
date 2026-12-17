@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Tenancy\Tenancy;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -13,7 +14,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Uma loja atual por requisição/job (seguro também com Octane e filas).
+        $this->app->scoped(Tenancy::class);
     }
 
     /**

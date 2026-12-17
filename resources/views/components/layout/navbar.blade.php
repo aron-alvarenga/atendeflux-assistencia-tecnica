@@ -30,6 +30,11 @@
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
                     <li class="dropdown-header">Olá, {{ str($user->name)->before(' ') }}!</li>
+                    <li>
+                        <span class="dropdown-item-text small text-muted-green">
+                            <i class="bi bi-shop" aria-hidden="true"></i> {{ $user->loja?->nome }}
+                        </span>
+                    </li>
                     @if (Route::has('logout'))
                         <li><hr class="dropdown-divider"></li>
                         <li>

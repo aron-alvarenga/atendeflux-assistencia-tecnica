@@ -1,9 +1,12 @@
-<x-layouts.auth title="Criar conta" subtitle="Crie sua conta para começar a usar o {{ config('app.name') }}.">
+<x-layouts.auth title="Criar conta" subtitle="Cadastre sua assistência para começar a usar o {{ config('app.name') }}.">
     <form method="POST" action="{{ route('register.store') }}" novalidate>
         @csrf
 
-        <x-auth.input name="name" label="Nome" icon="person"
-                      placeholder="Seu nome completo" autocomplete="name" required autofocus />
+        <x-auth.input name="loja" label="Nome da loja" icon="shop"
+                      placeholder="Ex.: Cell Fix Assistência" autocomplete="organization" required autofocus />
+
+        <x-auth.input name="name" label="Seu nome" icon="person"
+                      placeholder="Seu nome completo" autocomplete="name" required />
 
         <x-auth.input name="email" type="email" label="E-mail" icon="envelope"
                       placeholder="nome@empresa.com.br" autocomplete="email" required />

@@ -30,6 +30,7 @@ class RegistrationTest extends TestCase
     public function test_new_users_can_register_and_are_logged_in(): void
     {
         $this->post(route('register.store'), [
+            'loja' => 'Cell Fix Assistência',
             'name' => 'Maria Souza',
             'email' => 'Maria@Exemplo.com',
             'password' => 'Senha12345',
@@ -42,6 +43,27 @@ class RegistrationTest extends TestCase
         $this->assertSame('Maria Souza', $user->name);
         $this->assertTrue(Hash::check('Senha12345', $user->password));
         $this->assertAuthenticatedAs($user);
+        $this->assertSame('Cell Fix Assistência', $user->loja->nome);
+    }
+
+    public function test_each_registration_creates_its_own_store(): void
+    {
+        foreach (['ana@exemplo.com' => 'Loja da Ana', 'bia@exemplo.com' => 'Loja da Bia'] as $email => $loja) {
+            $this->post(route('register.store'), [
+                'loja' => $loja,
+                'name' => 'Pessoa',
+                'email' => $email,
+                'password' => 'Senha12345',
+                'password_confirmation' => 'Senha12345',
+            ]);
+            auth()->logout();
+        }
+
+        $this->assertDatabaseCount('lojas', 2);
+        $this->assertNotSame(
+            User::firstWhere('email', 'ana@exemplo.com')->loja_id,
+            User::firstWhere('email', 'bia@exemplo.com')->loja_id,
+        );
     }
 
     public function test_registration_validates_the_fields(): void
@@ -54,15 +76,17 @@ class RegistrationTest extends TestCase
                 'password_confirmation' => 'diferente',
             ])
             ->assertRedirect(route('register'))
-            ->assertSessionHasErrors(['name', 'email', 'password']);
+            ->assertSessionHasErrors(['loja', 'name', 'email', 'password']);
 
         $this->assertGuest();
         $this->assertDatabaseCount('users', 0);
+        $this->assertDatabaseCount('lojas', 0);
     }
 
     public function test_password_needs_letters_and_numbers(): void
     {
         $this->post(route('register.store'), [
+            'loja' => 'Loja',
             'name' => 'Maria',
             'email' => 'maria@exemplo.com',
             'password' => 'somenteletras',
@@ -70,6 +94,7 @@ class RegistrationTest extends TestCase
         ])->assertSessionHasErrors('password');
 
         $this->post(route('register.store'), [
+            'loja' => 'Loja',
             'name' => 'Maria',
             'email' => 'maria@exemplo.com',
             'password' => '1234567890',
@@ -82,6 +107,7 @@ class RegistrationTest extends TestCase
         User::factory()->create(['email' => 'maria@exemplo.com']);
 
         $this->post(route('register.store'), [
+            'loja' => 'Outra Loja',
             'name' => 'Outra Maria',
             'email' => 'maria@exemplo.com',
             'password' => 'Senha12345',
@@ -107,6 +133,7 @@ class RegistrationTest extends TestCase
         }
 
         $this->post(route('register.store'), [
+            'loja' => 'Loja',
             'name' => 'Maria',
             'email' => 'maria@exemplo.com',
             'password' => 'Senha12345',
